@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 215 28% 17%;
+    --foreground: 210 20% 98%;
+
+    --card: 217 28% 20%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 217 28% 20%;
+    --popover-foreground: 210 20% 98%;
+
+    /* Custom Color Palette */
+    --primary: 213 79% 17%;
+    /* #071952 - Deep Navy Blue */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 181 86% 22%;
+    /* #0B666A - Teal */
+    --secondary-foreground: 177 99% 85%;
+
+    --accent: 177 51% 40%;
+    /* #35A29F - Turquoise */
+    --accent-foreground: 213 79% 95%;
+
+    --success: 177 99% 79%;
+    /* #97FEED - Light Cyan */
+    --success-foreground: 213 79% 17%;
+
+    --muted: 215 25% 25%;
+    --muted-foreground: 215 15% 65%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 20% 30%;
+    --input: 215 20% 30%;
+    --ring: 213 79% 17%;
+
+    --warning: 38 92% 50%;
+    --info: 181 86% 22%;
+
+    --chart-1: 213 79% 17%;
+    /* #071952 */
+    --chart-2: 181 86% 22%;
+    /* #0B666A */
+    --chart-3: 177 51% 40%;
+    /* #35A29F */
+    --chart-4: 177 99% 79%;
+    /* #97FEED */
+    --chart-5: 280 80% 60%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(213 79% 17%) 0%, hsl(181 86% 22%) 100%);
+    --gradient-teal-turquoise: linear-gradient(135deg, hsl(181 86% 22%) 0%, hsl(177 51% 40%) 100%);
+    --gradient-turquoise-cyan: linear-gradient(135deg, hsl(177 51% 40%) 0%, hsl(177 99% 79%) 100%);
+    --gradient-navy-cyan: linear-gradient(135deg, hsl(213 79% 17%) 0%, hsl(177 99% 79%) 100%);
+    --gradient-full: linear-gradient(135deg, hsl(213 79% 17%) 0%, hsl(181 86% 22%) 33%, hsl(177 51% 40%) 66%, hsl(177 99% 79%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(217 28% 22%) 0%, hsl(217 28% 18%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(177 51% 40%) 0%, hsl(177 99% 79%) 100%);
+
+    --shadow-glow: 0 0 30px hsl(213 79% 17% / 0.3);
+    --shadow-card: 0 4px 20px hsl(217 28% 10% / 0.4);
+
+    --radius: 0.75rem;
+
+    /* Glassmorphism */
+    --glass-bg: rgba(7, 25, 82, 0.05);
+    --glass-border: rgba(11, 102, 106, 0.15);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px hsl(213 79% 17% / 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px hsl(213 79% 17% / 0.6);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes count-up {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card-hover:hover {
+    background: rgba(7, 25, 82, 0.1);
+    border-color: rgba(11, 102, 106, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px hsl(213 79% 17% / 0.2);
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.5s ease-out;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+    background: linear-gradient(to right,
+        transparent 0%,
+        rgba(11, 102, 106, 0.1) 50%,
+        transparent 100%);
+    background-size: 1000px 100%;
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-shadow-glow {
+    text-shadow: 0 0 20px hsl(213 79% 17% / 0.5);
+  }
+}
