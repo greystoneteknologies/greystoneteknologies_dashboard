@@ -9,7 +9,20 @@ import {
     ChevronLeft,
     ChevronRight,
     LogOut,
-    User
+    User,
+    Brain,
+    Shield,
+    TrendingUp,
+    Activity,
+    Zap,
+    Database,
+    Upload,
+    LineChart,
+    Eye,
+    AlertTriangle,
+    Target,
+    PieChart,
+    Monitor
 } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { toast } from "sonner";
@@ -36,11 +49,39 @@ export const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
     };
 
     const navItems = [
+        // Main Navigation
         { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
+        
+        // Analytics & Insights
+        { icon: Activity, label: "Real-time Analytics", path: "/realtime-analytics" },
+        { icon: Brain, label: "AI Insights", path: "/ai-insights" },
+        { icon: TrendingUp, label: "Performance Trends", path: "/performance-trends" },
+        { icon: LineChart, label: "Trend Visualizer", path: "/trend-visualizer" },
+        
+        // Monitoring & Detection
+        { icon: Shield, label: "Anomaly Detection", path: "/anomaly-detection" },
+        { icon: Monitor, label: "Live Monitoring", path: "/live-monitoring" },
+        { icon: AlertTriangle, label: "Alert Center", path: "/alert-center" },
+        
+        
+        
+        // Reports & Demos
         { icon: BarChart2, label: "Analytics", path: "/analytics" },
         { icon: FileText, label: "Reports", path: "/reports" },
+        
+        // Settings
         { icon: Settings, label: "Settings", path: "/settings" },
     ];
+
+    // Helper function to check if a route is active
+    const isRouteActive = (itemPath: string) => {
+        const currentPath = location.pathname;
+        // Remove trailing slashes for comparison
+        const normalizedCurrent = currentPath.replace(/\/$/, '');
+        const normalizedItem = itemPath.replace(/\/$/, '');
+        
+        return normalizedCurrent === normalizedItem;
+    };
 
     return (
         <div
@@ -67,10 +108,16 @@ export const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
             )}
 
             {/* Navigation Items */}
-            <div className="flex-1 py-6 space-y-2 px-2">
-                {navItems.map((item) => {
+            <div className="flex-1 py-4 space-y-1 px-2 overflow-y-auto">
+                {/* Main Section */}
+                {!collapsed && (
+                    <div className="px-2 py-1">
+                        <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Main</p>
+                    </div>
+                )}
+                {navItems.slice(0, 1).map((item) => {
                     const Icon = item.icon;
-                    const isActive = location.pathname === item.path;
+                    const isActive = isRouteActive(item.path);
 
                     return (
                         <Button
@@ -84,6 +131,174 @@ export const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
                                     : "text-slate-400 hover:text-white hover:bg-primary/5"
                             )}
                             onClick={() => navigate(item.path)}
+                            title={collapsed ? item.label : undefined}
+                        >
+                            <Icon className={cn("h-5 w-5", isActive ? "text-secondary" : "text-slate-400", !collapsed && "mr-3")} />
+                            {!collapsed && <span>{item.label}</span>}
+                        </Button>
+                    );
+                })}
+
+                {/* Analytics & Insights Section */}
+                {!collapsed && (
+                    <div className="px-2 py-1 mt-3">
+                        <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Analytics & Insights</p>
+                    </div>
+                )}
+                {navItems.slice(1, 5).map((item) => {
+                    const Icon = item.icon;
+                    const isActive = isRouteActive(item.path);
+
+                    return (
+                        <Button
+                            key={item.path}
+                            variant="ghost"
+                            className={cn(
+                                "w-full justify-start transition-all duration-200",
+                                collapsed ? "px-2 justify-center" : "px-4",
+                                isActive
+                                    ? "bg-primary/10 text-secondary border-r-2 border-secondary"
+                                    : "text-slate-400 hover:text-white hover:bg-primary/5"
+                            )}
+                            onClick={() => navigate(item.path)}
+                            title={collapsed ? item.label : undefined}
+                        >
+                            <Icon className={cn("h-5 w-5", isActive ? "text-secondary" : "text-slate-400", !collapsed && "mr-3")} />
+                            {!collapsed && <span>{item.label}</span>}
+                        </Button>
+                    );
+                })}
+
+                {/* Monitoring & Detection Section */}
+                {!collapsed && (
+                    <div className="px-2 py-1 mt-3">
+                        <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Monitoring & Detection</p>
+                    </div>
+                )}
+                {navItems.slice(5, 8).map((item) => {
+                    const Icon = item.icon;
+                    const isActive = isRouteActive(item.path);
+
+                    return (
+                        <Button
+                            key={item.path}
+                            variant="ghost"
+                            className={cn(
+                                "w-full justify-start transition-all duration-200",
+                                collapsed ? "px-2 justify-center" : "px-4",
+                                isActive
+                                    ? "bg-primary/10 text-secondary border-r-2 border-secondary"
+                                    : "text-slate-400 hover:text-white hover:bg-primary/5"
+                            )}
+                            onClick={() => navigate(item.path)}
+                            title={collapsed ? item.label : undefined}
+                        >
+                            <Icon className={cn("h-5 w-5", isActive ? "text-secondary" : "text-slate-400", !collapsed && "mr-3")} />
+                            {!collapsed && <span>{item.label}</span>}
+                        </Button>
+                    );
+                })}
+
+                {/* Workflow & Performance Section */}
+                {!collapsed && (
+                    <div className="px-2 py-1 mt-3">
+                        <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Workflow & Performance</p>
+                    </div>
+                )}
+                {navItems.slice(8, 10).map((item) => {
+                    const Icon = item.icon;
+                    const isActive = isRouteActive(item.path);
+
+                    return (
+                        <Button
+                            key={item.path}
+                            variant="ghost"
+                            className={cn(
+                                "w-full justify-start transition-all duration-200",
+                                collapsed ? "px-2 justify-center" : "px-4",
+                                isActive
+                                    ? "bg-primary/10 text-secondary border-r-2 border-secondary"
+                                    : "text-slate-400 hover:text-white hover:bg-primary/5"
+                            )}
+                            onClick={() => navigate(item.path)}
+                            title={collapsed ? item.label : undefined}
+                        >
+                            <Icon className={cn("h-5 w-5", isActive ? "text-secondary" : "text-slate-400", !collapsed && "mr-3")} />
+                            {!collapsed && <span>{item.label}</span>}
+                        </Button>
+                    );
+                })}
+
+                {/* Data Management Section */}
+                {navItems.slice(10, 12).map((item) => {
+                    const Icon = item.icon;
+                    const isActive = isRouteActive(item.path);
+
+                    return (
+                        <Button
+                            key={item.path}
+                            variant="ghost"
+                            className={cn(
+                                "w-full justify-start transition-all duration-200",
+                                collapsed ? "px-2 justify-center" : "px-4",
+                                isActive
+                                    ? "bg-primary/10 text-secondary border-r-2 border-secondary"
+                                    : "text-slate-400 hover:text-white hover:bg-primary/5"
+                            )}
+                            onClick={() => navigate(item.path)}
+                            title={collapsed ? item.label : undefined}
+                        >
+                            <Icon className={cn("h-5 w-5", isActive ? "text-secondary" : "text-slate-400", !collapsed && "mr-3")} />
+                            {!collapsed && <span>{item.label}</span>}
+                        </Button>
+                    );
+                })}
+
+                {/* Reports & Demos Section */}
+            
+                {navItems.slice(12, 15).map((item) => {
+                    const Icon = item.icon;
+                    const isActive = isRouteActive(item.path);
+
+                    return (
+                        <Button
+                            key={item.path}
+                            variant="ghost"
+                            className={cn(
+                                "w-full justify-start transition-all duration-200",
+                                collapsed ? "px-2 justify-center" : "px-4",
+                                isActive
+                                    ? "bg-primary/10 text-secondary border-r-2 border-secondary"
+                                    : "text-slate-400 hover:text-white hover:bg-primary/5"
+                            )}
+                            onClick={() => navigate(item.path)}
+                            title={collapsed ? item.label : undefined}
+                        >
+                            <Icon className={cn("h-5 w-5", isActive ? "text-secondary" : "text-slate-400", !collapsed && "mr-3")} />
+                            {!collapsed && <span>{item.label}</span>}
+                        </Button>
+                    );
+                })}
+
+                {/* Settings Section */}
+    
+                {navItems.slice(15).map((item) => {
+                    const Icon = item.icon;
+                    const isActive = isRouteActive(item.path);
+
+                    return (
+                        <Button
+                            key={item.path}
+                            variant="ghost"
+                            className={cn(
+                                "w-full justify-start transition-all duration-200",
+                                collapsed ? "px-2 justify-center" : "px-4",
+                                isActive
+                                    ? "bg-primary/10 text-secondary border-r-2 border-secondary"
+                                    : "text-slate-400 hover:text-white hover:bg-primary/5"
+                            )}
+                            onClick={() => navigate(item.path)}
+                            title={collapsed ? item.label : undefined}
                         >
                             <Icon className={cn("h-5 w-5", isActive ? "text-secondary" : "text-slate-400", !collapsed && "mr-3")} />
                             {!collapsed && <span>{item.label}</span>}

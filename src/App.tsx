@@ -15,6 +15,17 @@ import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
 import Profile from "./pages/Profile";
 
+// Analytics & Insights Pages
+import RealTimeAnalytics from "./pages/RealTimeAnalytics";
+import AIInsights from "./pages/AIInsights";
+import PerformanceTrends from "./pages/PerformanceTrends";
+import TrendVisualizer from "./pages/TrendVisualizer";
+
+// Monitoring & Detection Pages
+import AnomalyDetection from "./pages/AnomalyDetection";
+import LiveMonitoring from "./pages/LiveMonitoringSimple";
+import AlertCenter from "./pages/AlertCenter";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -81,6 +92,67 @@ const App = () => (
               </ProtectedRoute>
             }
           />
+          
+          {/* Analytics & Insights Routes */}
+          <Route
+            path="/realtime-analytics"
+            element={
+              <ProtectedRoute>
+                <RealTimeAnalytics />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/ai-insights"
+            element={
+              <ProtectedRoute>
+                <AIInsights />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/performance-trends"
+            element={
+              <ProtectedRoute>
+                <PerformanceTrends />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/trend-visualizer"
+            element={
+              <ProtectedRoute>
+                <TrendVisualizer />
+              </ProtectedRoute>
+            }
+          />
+          
+          {/* Monitoring & Detection Routes */}
+          <Route
+            path="/anomaly-detection"
+            element={
+              <ProtectedRoute>
+                <AnomalyDetection />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/live-monitoring"
+            element={
+              <ProtectedRoute>
+                <LiveMonitoring />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/alert-center"
+            element={
+              <ProtectedRoute>
+                <AlertCenter />
+              </ProtectedRoute>
+            }
+          />
+          
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

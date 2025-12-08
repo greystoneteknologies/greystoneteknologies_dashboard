@@ -18,7 +18,7 @@ import { AIReportGenerator } from '@/components/dashboard/AIReportGenerator';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { Plus, Upload, Database, Activity, AlertCircle, BarChart2, Download, Filter, Brain, Shield, FileText, TrendingUp, Zap } from 'lucide-react';
+import { Plus, Upload, Database, Activity, AlertCircle, BarChart2, Download, Filter, Brain, Shield, FileText, TrendingUp, Zap, Target, Eye } from 'lucide-react';
 import { toast } from 'sonner';
 
 const Dashboard = () => {
@@ -214,30 +214,6 @@ const Dashboard = () => {
                                     </div>
                                 </CardHeader>
                                 <CardContent className="pt-0"><ActivityFeed /></CardContent>
-                            </Card>
-                            
-                            {/* Quick Actions Panel */}
-                            <Card className="glass-card border-primary/20">
-                                <CardHeader className="pb-2">
-                                    <CardTitle className="text-white text-sm flex items-center gap-2">
-                                        <Zap className="h-4 w-4 text-secondary" />
-                                        Quick Actions
-                                    </CardTitle>
-                                </CardHeader>
-                                <CardContent className="pt-0 space-y-2">
-                                    <Button size="sm" variant="outline" className="w-full h-8 text-xs border-primary/30 text-success hover:bg-primary/10" onClick={() => toast.info("Starting live analytics demo...")}>
-                                        <Activity className="h-3 w-3 mr-1" />Live Analytics Demo
-                                    </Button>
-                                    <Button size="sm" variant="outline" className="w-full h-8 text-xs border-primary/30 text-success hover:bg-primary/10" onClick={() => toast.info("Launching insight generator...")}>
-                                        <Brain className="h-3 w-3 mr-1" />Generate Insights
-                                    </Button>
-                                    <Button size="sm" variant="outline" className="w-full h-8 text-xs border-primary/30 text-success hover:bg-primary/10" onClick={() => toast.info("Previewing predictive trends...")}>
-                                        <TrendingUp className="h-3 w-3 mr-1" />Trend Preview
-                                    </Button>
-                                    <Button size="sm" variant="outline" className="w-full h-8 text-xs border-primary/30 text-success hover:bg-primary/10" onClick={() => toast.info("Enabling real-time monitoring...")}>
-                                        <Shield className="h-3 w-3 mr-1" />Anomaly Monitor
-                                    </Button>
-                                </CardContent>
                             </Card>
                         </div>
                     </div>

@@ -18,8 +18,48 @@ const Reports = () => {
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-    const handleDownload = (reportName: string) => {
-        toast.success(`Downloading ${reportName}...`);
+    const handleDownload = (reportName: string, reportType: string) => {
+        // Create mock report data based on the report type
+        let mockData = '';
+        let fileName = '';
+        
+        if (reportType === 'PDF') {
+            // Create a simple text representation of a PDF report
+            mockData = `Report: ${reportName}\nGenerated: ${new Date().toISOString()}\n\nThis is a mock PDF report for demonstration purposes.\n\nExecutive Summary:\n- Performance metrics improved by 15%\n- System uptime maintained at 99.9%\n- User satisfaction increased to 4.7/5\n\nDetailed analysis would follow in a real report...`;
+            fileName = `${reportName.replace(/\s+/g, '_')}.txt`;
+        } else if (reportType === 'CSV') {
+            // Create mock CSV data
+            mockData = `Metric,Value,Date\nPerformance,85,2025-04-01\nEfficiency,92,2025-04-01\nReliability,98,2025-04-01\nUser Satisfaction,94,2025-04-01`;
+            fileName = `${reportName.replace(/\s+/g, '_')}.csv`;
+        } else if (reportType === 'JSON') {
+            // Create mock JSON data
+            mockData = JSON.stringify({
+                reportName: reportName,
+                generated: new Date().toISOString(),
+                metrics: {
+                    performance: 85,
+                    efficiency: 92,
+                    reliability: 98,
+                    userSatisfaction: 94
+                }
+            }, null, 2);
+            fileName = `${reportName.replace(/\s+/g, '_')}.json`;
+        }
+        
+        // Create and trigger download
+        const dataBlob = new Blob([mockData], { 
+            type: reportType === 'CSV' ? 'text/csv' : reportType === 'JSON' ? 'application/json' : 'text/plain' 
+        });
+        const url = URL.createObjectURL(dataBlob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        
+        toast.success(`${reportName} downloaded successfully`);
     };
 
     return (
@@ -87,7 +127,7 @@ const Reports = () => {
                                             variant="ghost"
                                             size="sm"
                                             className="text-[#9EDDFF] hover:text-white hover:bg-[#6499E9]/20"
-                                            onClick={() => handleDownload(report.name)}
+                                            onClick={() => handleDownload(report.name, report.type)}
                                         >
                                             <Download className="h-4 w-4 mr-2" /> Download
                                         </Button>
